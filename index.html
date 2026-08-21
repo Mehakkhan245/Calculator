@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Backend Calculator</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #eef2ff, #f8fafc);
+    }
+
+    .calculator {
+      width: 400px;
+      padding: 35px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .title {
+      text-align: center;
+      margin-bottom: 8px;
+      color: #1e293b;
+      font-size: 30px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #64748b;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .input-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #334155;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+      font-size: 16px;
+      background: #f8fafc;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #4f46e5;
+      background: white;
+    }
+
+    select {
+      cursor: pointer;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #4f46e5;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+
+    .result-box {
+      margin-top: 25px;
+      padding: 20px;
+      text-align: center;
+      background: #f1f5f9;
+      border-radius: 12px;
+    }
+
+    .result-label {
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    #result {
+      color: #1e293b;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 25px;
+      color: #94a3b8;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="calculator">
+
+    <h1 class="title">Backend Calculator</h1>
+
+    <p class="subtitle">
+      Perform basic arithmetic operations
+    </p>
+
+    <div class="input-group">
+      <label for="num1">First Number</label>
+      <input
+        type="number"
+        id="num1"
+        placeholder="Enter first number"
+      >
+    </div>
+
+    <div class="input-group">
+      <label for="operator">Select Operator</label>
+
+      <select id="operator">
+        <option value="+">Addition (+)</option>
+        <option value="-">Subtraction (-)</option>
+        <option value="*">Multiplication (×)</option>
+        <option value="/">Division (÷)</option>
+      </select>
+    </div>
+
+    <div class="input-group">
+      <label for="num2">Second Number</label>
+      <input
+        type="number"
+        id="num2"
+        placeholder="Enter second number"
+      >
+    </div>
+
+    <button onclick="calculate()">
+      Calculate
+    </button>
+
+    <div class="result-box">
+      <div class="result-label">Calculation Result</div>
+      <div id="result">0</div>
+    </div>
+
+    <div class="footer">
+      Powered by Node.js & Express Backend
+    </div>
+
+  </div>
+
+  <script>
+    async function calculate() {
+
+      const num1 = Number(
+        document.getElementById("num1").value
+      );
+
+      const num2 = Number(
+        document.getElementById("num2").value
+      );
+
+      const operator =
+        document.getElementById("operator").value;
+
+      const response = await fetch(
+        "http://localhost:5000/calculate",
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          body: JSON.stringify({
+            num1: num1,
+            num2: num2,
+            operator: operator
+          })
+        }
+      );
+
+      const data = await response.json();
+
+      if (data.error) {
+
+        document.getElementById("result").textContent =
+          data.error;
+
+      } else {
+
+        document.getElementById("result").textContent =
+          data.result;
+
+      }
+    }
+  </script>
+
+</body>
+</html>
